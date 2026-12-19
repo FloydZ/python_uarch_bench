@@ -7,14 +7,13 @@ let
     ipython
     pip
     setuptools
-    virtualenvwrapper
+    virtualenv
     wheel
   ]);
 
   # add the needed packages here
   extraBuildInputs = with pkgs; [
     myPython
-    pythonPackages.numpy
     pythonPackages.pytest
     pythonPackages.pylint
 
@@ -23,14 +22,11 @@ let
     gnumake
     gcc
     nasm
-    msr
-    linuxHeaders
-    linuxPackages.kernel
 
     # dev helpers
     ruff
-    jetbrains.pycharm-community
-  ] ++ (lib.optionals pkgs.stdenv.isLinux ([
+    # jetbrains.pycharm-community
+  ] ++ (lib.optionals pkgs.stdenv.hostPlatform.isLinux ([
   ]));
 in
 let
@@ -70,7 +66,7 @@ let
         export KERNELPATH=${linuxPackages.kernel.dev}
         export KERNELHEADERS=${linuxHeaders}
         pip install -e .
-        # TODO ./build.sh
+        ./build.sh
     '';
   };
 in shell
