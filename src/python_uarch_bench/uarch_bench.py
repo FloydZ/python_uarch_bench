@@ -1,7 +1,10 @@
 """ Module for interacting with uarch-bench and parsing its output """
 import re
 from collections import defaultdict
+from pathlib import Path
 from subprocess import PIPE, STDOUT, run
+
+UARCH_BENCH = Path(__file__).parent / "deps" / "uarch-bench" / "uarch-bench.sh"
 
 
 def parse_uarch_bench_output(lines: list[str]) -> tuple[dict, dict]:
@@ -57,7 +60,7 @@ def parse_uarch_bench_output(lines: list[str]) -> tuple[dict, dict]:
     return metadata, dict(groups)
 
 
-def get_uarch_bench_data(cmd: str = "deps/uarch-bench/uarch-bench.sh") -> tuple[bool, dict, dict]:
+def get_uarch_bench_data(cmd: str = str(UARCH_BENCH)) -> tuple[bool, dict, dict]:
     """
     :param cmd: path to the `uarch-bench.sh` script
     :return (success, metadata, groups) parsed from the script output

@@ -1,14 +1,6 @@
-#!/usr/bin/env bash 
-
-# first go into the src folder
-cd src/python_uarch_bench
-
-cd deps/uarch-bench
-cd libpfm4 
-git checkout origin master 
-cd ..
-make
-cd ../..
-
-# go back to the main dir
-cd ../..
+#!/usr/bin/env bash
+# fetch uarch-bench (and its libpfm4 submodule) and build it
+set -e
+cd "$(dirname "$0")"
+git submodule update --init --recursive
+make -C src/python_uarch_bench/deps/uarch-bench
