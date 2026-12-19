@@ -3,4 +3,5 @@
 set -e
 cd "$(dirname "$0")"
 git submodule update --init --recursive
-make -C src/python_uarch_bench/deps/uarch-bench
+# USE_LIBPFC=0: libpfc kernel module does not build on recent kernels
+make -C src/python_uarch_bench/deps/uarch-bench USE_LIBPFC=0
