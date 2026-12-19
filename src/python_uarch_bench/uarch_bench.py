@@ -1,12 +1,10 @@
-#!/usr/bin/env python3
 """ Module for interacting with uarch-bench and parsing its output """
 import re
 from collections import defaultdict
-from typing import Tuple, List
-from subprocess import PIPE, STDOUT, Popen
+from subprocess import PIPE, STDOUT, run
 
 
-def parse_uarch_bench_output(lines: List[str]) -> Tuple[dict, dict]:
+def parse_uarch_bench_output(lines: list[str]) -> tuple[dict, dict]:
     """
     :param text
     :return 
@@ -57,25 +55,17 @@ def parse_uarch_bench_output(lines: List[str]) -> Tuple[dict, dict]:
             continue
 
     return metadata, dict(groups)
-    #return {
-    #    "metadata": metadata,
-    #    "benchmark_groups": dict(groups)
-    #}
 
 
-def get_uarch_bench_data() -> Tuple[bool, dict, dict]:
+def get_uarch_bench_data(cmd: str = "deps/uarch-bench/uarch-bench.sh") -> tuple[bool, dict, dict]:
     """
-    :return the output from the `./uarch_bench.sh` script
+    :param cmd: path to the `uarch-bench.sh` script
+    :return (success, metadata, groups) parsed from the script output
     """
-    cmd = "deps/uarch-bench/uarch-bench.sh"
-    with Popen([cmd, "--verbose"], stdout=PIPE, stderr=STDOUT) as p:
-        p.wait()
-        if p.returncode != 0:
-            print("command failed")
-            return False, {}, {}
+    p = run([cmd, "--verbose"], stdout=PIPE, stderr=STDOUT, text=True, check=False)
+    if p.returncode != 0:
+        print("command failed")
+        return False, {}, {}
 
-        assert p.stdout
-        s = p.stdout.readlines()
-        s = [str(a.decode().removesuffix("\n")) for a in s]
-        metadata, groups = parse_uarch_bench_output(s)
-        return True, metadata, groups
+    metadata, groups = parse_uarch_bench_output(p.stdout.splitlines())
+    return True, metadata, groups

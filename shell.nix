@@ -25,8 +25,8 @@ let
 
     # dev helpers
     ruff
-    jetbrains.pycharm-community
-  ] ++ (lib.optionals pkgs.stdenv.isLinux ([
+    # jetbrains.pycharm-community
+  ] ++ (lib.optionals pkgs.stdenv.hostPlatform.isLinux ([
   ]));
 in
 let
